@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify, redirect, url_for
+from flask import Flask, request, jsonify
 import json
 import os
 import datetime
@@ -7,7 +7,7 @@ import numpy as np
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.preprocessing import StandardScaler
 
-app = Flask(__name__, static_folder='static', template_folder='.')
+app = Flask(__name__, static_folder='.', static_url_path='')
 
 # Ensure the data directory exists
 if not os.path.exists('data'):
@@ -237,11 +237,11 @@ recommendation_engine = RecommendationEngine()
 # Routes
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return app.send_static_file('index.html')
 
 @app.route('/results')
 def results():
-    return render_template('results.html')
+    return app.send_static_file('results.html')
 
 @app.route('/api/companies')
 def api_companies():
@@ -333,4 +333,3 @@ def industry_data():
 
 if __name__ == '__main__':
     app.run(debug=True)
-

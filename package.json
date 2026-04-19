@@ -1,8 +1,17 @@
 {
-  "name": "my-v0-project",
+  "name": "techmaturity-assessment",
   "version": "0.1.0",
+  "description": "Technical maturity assessment platform for manufacturing companies.",
   "private": true,
+  "keywords": [
+    "manufacturing",
+    "maturity-assessment",
+    "flask",
+    "dashboard",
+    "analytics"
+  ],
   "scripts": {
-    "build": "echo 'no build script'"
+    "start": "python app.py",
+    "build": "echo 'No frontend build step required for this project.'"
   }
 }
