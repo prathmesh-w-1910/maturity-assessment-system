@@ -1,0 +1,62 @@
+<svg width="600" height="400" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Factory Building -->
+  <rect x="100" y="150" width="400" height="200" fill="#3A86FF" />
+  <rect x="150" y="100" width="300" height="50" fill="#3A86FF" />
+  
+  <!-- Windows -->
+  <rect x="130" y="180" width="40" height="40" fill="white" />
+  <rect x="190" y="180" width="40" height="40" fill="white" />
+  <rect x="250" y="180" width="40" height="40" fill="white" />
+  <rect x="310" y="180" width="40" height="40" fill="white" />
+  <rect x="370" y="180" width="40" height="40" fill="white" />
+  <rect x="430" y="180" width="40" height="40" fill="white" />
+  
+  <rect x="130" y="240" width="40" height="40" fill="white" />
+  <rect x="190" y="240" width="40" height="40" fill="white" />
+  <rect x="250" y="240" width="40" height="40" fill="white" />
+  <rect x="310" y="240" width="40" height="40" fill="white" />
+  <rect x="370" y="240" width="40" height="40" fill="white" />
+  <rect x="430" y="240" width="40" height="40" fill="white" />
+  
+  <!-- Door -->
+  <rect x="280" y="300" width="40" height="50" fill="#FF006E" />
+  
+  <!-- Chimney -->
+  <rect x="400" y="50" width="30" height="50" fill="#3A86FF" />
+  
+  <!-- Gears Animation -->
+  <circle cx="150" cy="120" r="20" fill="#FF006E" stroke="white" stroke-width="3" />
+  <path d="M150 100L150 140" stroke="white" stroke-width="3" />
+  <path d="M130 120L170 120" stroke="white" stroke-width="3" />
+  <path d="M135 105L165 135" stroke="white" stroke-width="3" />
+  <path d="M135 135L165 105" stroke="white" stroke-width="3" />
+  
+  <circle cx="450" cy="120" r="20" fill="#FF006E" stroke="white" stroke-width="3" />
+  <path d="M450 100L450 140" stroke="white" stroke-width="3" />
+  <path d="M430 120L470 120" stroke="white" stroke-width="3" />
+  <path d="M435 105L465 135" stroke="white" stroke-width="3" />
+  <path d="M435 135L465 105" stroke="white" stroke-width="3" />
+  
+  <!-- Digital Elements -->
+  <rect x="50" y="50" width="60" height="40" rx="5" fill="#8338EC" />
+  <rect x="55" y="60" width="50" height="5" fill="white" />
+  <rect x="55" y="70" width="40" height="5" fill="white" />
+  <rect x="55" y="80" width="30" height="5" fill="white" />
+  
+  <rect x="490" y="50" width="60" height="40" rx="5" fill="#8338EC" />
+  <rect x="495" y="60" width="50" height="5" fill="white" />
+  <rect x="495" y="70" width="40" height="5" fill="white" />
+  <rect x="495" y="80" width="30" height="5" fill="white" />
+  
+  <!-- Robotic Arm -->
+  <path d="M520 200L550 230L580 200" stroke="#FFBE0B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="520" cy="200" r="10" fill="#FFBE0B" />
+  <circle cx="580" cy="200" r="10" fill="#FFBE0B" />
+  <circle cx="550" cy="230" r="5" fill="#FFBE0B" />
+  
+  <!-- Data Flow Lines -->
+  <path d="M50 300C100 280 150 320 200 300C250 280 300 320 350 300C400 280 450 320 500 300" stroke="#8338EC" stroke-width="2" stroke-dasharray="5 5" />
+  <path d="M50 320C100 300 150 340 200 320C250 300 300 340 350 320C400 300 450 340 500 320" stroke="#8338EC" stroke-width="2" stroke-dasharray="5 5" />
+  <path d="M50 340C100 320 150 360 200 340C250 320 300 360 350 340C400 320 450 360 500 340" stroke="#8338EC" stroke-width="2" stroke-dasharray="5 5" />
+</svg>
+

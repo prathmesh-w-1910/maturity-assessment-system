@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMaturity | Manufacturing Excellence Assessment</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="assets/logo.svg" alt="TechMaturity Logo" class="logo">
+            <h1>TechMaturity</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#assessment">Assessment</a></li>
+                <li><a href="#companies">Top Companies</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="theme-toggle">
+            <i class="fas fa-moon"></i>
+            <span class="toggle-slider">
+                <span class="toggle-button"></span>
+            </span>
+            <i class="fas fa-sun"></i>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Assess Your Manufacturing Technology Maturity</h1>
+                <p>Benchmark your company against industry leaders and discover your path to digital transformation excellence</p>
+                <a href="#assessment" class="cta-button">Start Assessment</a>
+            </div>
+            <div class="hero-image">
+                <img src="assets/hero-image.svg" alt="Manufacturing Technology">
+            </div>
+        </section>
+
+        <!-- Companies Section -->
+        <section id="companies" class="companies">
+            <h2>Industry Leaders & Their Maturity Scores</h2>
+            
+            <div class="filter-controls">
+                <div class="search-box">
+                    <input type="text" id="company-search" placeholder="Search companies...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="filter-dropdown">
+                    <button class="filter-btn">Filter By <i class="fas fa-chevron-down"></i></button>
+                    <div class="filter-options">
+                        <label><input type="checkbox" value="automotive" checked> Automotive</label>
+                        <label><input type="checkbox" value="aerospace" checked> Aerospace</label>
+                        <label><input type="checkbox" value="electronics" checked> Electronics</label>
+                        <label><input type="checkbox" value="pharma" checked> Pharmaceutical</label>
+                        <label><input type="checkbox" value="consumer" checked> Consumer Goods</label>
+                    </div>
+                </div>
+                <div class="sort-dropdown">
+                    <button class="sort-btn">Sort By <i class="fas fa-chevron-down"></i></button>
+                    <div class="sort-options">
+                        <label><input type="radio" name="sort" value="score-high" checked> Highest Score</label>
+                        <label><input type="radio" name="sort" value="score-low"> Lowest Score</label>
+                        <label><input type="radio" name="sort" value="name-asc"> Name (A-Z)</label>
+                        <label><input type="radio" name="sort" value="name-desc"> Name (Z-A)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="companies-grid" id="companies-grid">
+                <!-- Companies will be loaded dynamically via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Assessment Section -->
+        <section id="assessment" class="assessment">
+            <h2>Assess Your Technical Maturity</h2>
+            <p class="assessment-intro">Rate your company's capabilities across 10 key technical dimensions on a scale from 0 to 5.</p>
+            
+            <div class="scale-explanation">
+                <h3>Rating Scale Explanation:</h3>
+                <div class="scale-levels">
+                    <div class="scale-level">
+                        <span class="scale-number">0</span>
+                        <p>Non-existent: No implementation or awareness</p>
+                    </div>
+                    <div class="scale-level">
+                        <span class="scale-number">1</span>
+                        <p>Initial: Basic awareness, limited implementation</p>
+                    </div>
+                    <div class="scale-level">
+                        <span class="scale-number">2</span>
+                        <p>Developing: Partial implementation in progress</p>
+                    </div>
+                    <div class="scale-level">
+                        <span class="scale-number">3</span>
+                        <p>Defined: Standardized implementation across some areas</p>
+                    </div>
+                    <div class="scale-level">
+                        <span class="scale-number">4</span>
+                        <p>Advanced: Comprehensive implementation with monitoring</p>
+                    </div>
+                    <div class="scale-level">
+                        <span class="scale-number">5</span>
+                        <p>Optimized: Full integration with continuous improvement</p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="assessment-form" class="assessment-form">
+                <div class="company-info">
+                    <h3>Company Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company-name">Company Name</label>
+                            <input type="text" id="company-name" name="company-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="industry">Industry</label>
+                            <select id="industry" name="industry" required>
+                                <option value="">Select Industry</option>
+                                <option value="automotive">Automotive</option>
+                                <option value="aerospace">Aerospace</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="pharma">Pharmaceutical</option>
+                                <option value="consumer">Consumer Goods</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company-size">Company Size</label>
+                            <select id="company-size" name="company-size" required>
+                                <option value="">Select Size</option>
+                                <option value="small">Small (1-50 employees)</option>
+                                <option value="medium">Medium (51-250 employees)</option>
+                                <option value="large">Large (251-1000 employees)</option>
+                                <option value="enterprise">Enterprise (1000+ employees)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email (for results)</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="assessment-parameters">
+                    <h3>Technical Parameters Assessment</h3>
+                    
+                    <div class="parameters-container">
+                        <!-- Parameter 1 -->
+                        <div class="parameter-card">
+                            <div class="parameter-info">
+                                <h4>1. Automation & Robotics Integration</h4>
+                                <p>Evaluate your implementation of automated systems and robotics in manufacturing processes.</p>
+                            </div>
+                            <div class="parameter-rating">
+                                <div class="rating-slider">
+                                    <input type="range" min="0" max="5" step="1" value="0" id="param1" name="param1" class="slider">
+                                    <div class="slider-labels">
+                                        <span>0</span>
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                    </div>
+                                </div>
+                                <div class="current-rating">Current: <span id="param1-value">0</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Parameter 2 -->
+                        <div class="parameter-card">
+                            <div class="parameter-info">
+                                <h4>2. Industry 4.0 & IoT Adoption</h4>
+                                <p>Assess your implementation of connected devices and Industry 4.0 principles.</p>
+                            </div>
+                            <div class="parameter-rating">
+                                <div class="rating-slider">
+                                    <input type="range" min="0" max="5" step="1" value="0" id="param2" name="param2" class="slider">
+                                    <div class="slider-labels">
+                                        <span>0</span>
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                    </div>
+                                </div>
+                                <div class="current-rating">Current: <span id="param2-value">0</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Parameter 3 -->
+                        <div class="parameter-card">
+                            <div class="parameter-info">
+                                <h4>3. AI & Machine Learning Utilization</h4>
+                                <p>Evaluate your use of artificial intelligence and machine learning in operations.</p>
+                            </div>
+                            <div class="parameter-rating">
+                                <div class="rating-slider">
+                                    <input type="range" min="0" max="5" step="1" value="0" id="param3" name="param3" class="slider">
+                                    <div class="slider-labels">
+                                        <span>0</span>
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                    </div>
+                                </div>
+                                <div class="current-rating">Current: <span id="param3-value">0</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Parameter 4 -->
+                        <div class="parameter-card">
+                            <div class="parameter-info">
+                                <h4>4. Big Data & Predictive Analytics</h4>
+                                <p>Assess your capabilities in data collection, analysis, and predictive modeling.</p>
+                            </div>
+                            <div class="parameter-rating">
+                                <div class="rating-slider">
+                                    <input type="range" min="0" max="5" step="1" value="0" id="param4" name="param4" class="slider">
+                                    <div class="slider-labels">
+                                        <span>0</span>
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                    </div>
+                                </div>
+                                <div class="current-rating">Current: <span id="param4-value">0</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Parameter 5 -->
+                        <div class="parameter-card">
+                            <div class="parameter-info">
+                                <h4>5. Cloud Computing & ERP Integration</h4>
+                                <p>Evaluate your use of cloud services and enterprise resource planning systems.</p>
+                            </div>
+                            <div class="parameter-rating">
+                                <div class="rating-slider">
+                                    <input type="range" min="0" max="5" step="1" value="0" id="param5" name="param5" class="slider">
+                                    <div class="slider-labels">
+                                        <span>0</span>
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                    </div>
+                                </div>
+                                <div class="current-rating">Current: <span id="param5-value">0</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Parameter 6 -->
+                        <div class="parameter-card">
+                            <div class="parameter-info">
+                                <h4>6. Cybersecurity & Data Protection</h4>
+                                <p>Assess your measures for protecting digital assets and manufacturing systems.</p>
+                            </div>
+                            <div class="parameter-rating">
+                                <div class="rating-slider">
+                                    <input type="range" min="0" max="5" step="1" value="0" id="param6" name="param6" class="slider">
+                                    <div class="slider-labels">
+                                        <span>0</span>
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                    </div>
+                                </div>
+                                <div class="current-rating">Current: <span id="param6-value">0</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Parameter 7 -->
+                        <div class="parameter-card">
+                            <div class="parameter-info">
+                                <h4>7. Additive Manufacturing (3D Printing)</h4>
+                                <p>Evaluate your implementation of 3D printing technologies in production.</p>
+                            </div>
+                            <div class="parameter-rating">
+                                <div class="rating-slider">
+                                    <input type="range" min="0" max="5" step="1" value="0" id="param7" name="param7" class="slider">
+                                    <div class="slider-labels">
+                                        <span>0</span>
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                    </div>
+                                </div>
+                                <div class="current-rating">Current: <span id="param7-value">0</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Parameter 8 -->
+                        <div class="parameter-card">
+                            <div class="parameter-info">
+                                <h4>8. Digital Twin & Simulation Technologies</h4>
+                                <p>Assess your use of virtual replicas and simulation for process optimization.</p>
+                            </div>
+                            <div class="parameter-rating">
+                                <div class="rating-slider">
+                                    <input type="range" min="0" max="5" step="1" value="0" id="param8" name="param8" class="slider">
+                                    <div class="slider-labels">
+                                        <span>0</span>
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                    </div>
+                                </div>
+                                <div class="current-rating">Current: <span id="param8-value">0</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Parameter 9 -->
+                        <div class="parameter-card">
+                            <div class="parameter-info">
+                                <h4>9. Advanced Materials & Smart Manufacturing</h4>
+                                <p>Evaluate your adoption of advanced materials and smart manufacturing techniques.</p>
+                            </div>
+                            <div class="parameter-rating">
+                                <div class="rating-slider">
+                                    <input type="range" min="0" max="5" step="1" value="0" id="param9" name="param9" class="slider">
+                                    <div class="slider-labels">
+                                        <span>0</span>
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                    </div>
+                                </div>
+                                <div class="current-rating">Current: <span id="param9-value">0</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Parameter 10 -->
+                        <div class="parameter-card">
+                            <div class="parameter-info">
+                                <h4>10. Predictive Maintenance & Condition Monitoring</h4>
+                                <p>Assess your implementation of predictive maintenance and equipment monitoring.</p>
+                            </div>
+                            <div class="parameter-rating">
+                                <div class="rating-slider">
+                                    <input type="range" min="0" max="5" step="1" value="0" id="param10" name="param10" class="slider">
+                                    <div class="slider-labels">
+                                        <span>0</span>
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                    </div>
+                                </div>
+                                <div class="current-rating">Current: <span id="param10-value">0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="reset-btn">Reset</button>
+                    <button type="submit" class="submit-btn">Submit Assessment</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="assets/logo.svg" alt="TechMaturity Logo" class="logo">
+                <h2>TechMaturity</h2>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#assessment">Assessment</a></li>
+                        <li><a href="#companies">Top Companies</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Industry Reports</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Whitepapers</a></li>
+                        <li><a href="#">Webinars</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul class="social-links">
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 TechMaturity. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Results Modal (hidden by default) -->
+    <div id="results-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Processing Your Assessment</h2>
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+            <p>Please wait while we analyze your data...</p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+

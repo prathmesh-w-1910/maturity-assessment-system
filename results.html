@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Results | TechMaturity</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/results.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Add jsPDF and html2canvas libraries for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="assets/logo.svg" alt="TechMaturity Logo" class="logo">
+            <h1>TechMaturity</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#assessment">Assessment</a></li>
+                <li><a href="index.html#companies">Top Companies</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="theme-toggle">
+            <i class="fas fa-moon"></i>
+            <span class="toggle-slider">
+                <span class="toggle-button"></span>
+            </span>
+            <i class="fas fa-sun"></i>
+        </div>
+    </header>
+
+    <main class="results-container">
+        <section class="results-header">
+            <h1>Technical Maturity Assessment Results</h1>
+            <div class="company-details">
+                <h2 id="company-name">Company Name</h2>
+                <div class="details-row">
+                    <span id="industry-type">Industry: Automotive</span>
+                    <span id="company-size">Size: Enterprise</span>
+                    <span id="assessment-date">Date: March 27, 2025</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-summary">
+            <div class="summary-card overall-score">
+                <h3>Overall Maturity Score</h3>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="overall-score">3.7</span>
+                        <span class="score-max">/5</span>
+                    </div>
+                    <div class="score-label" id="maturity-level">Advanced</div>
+                </div>
+            </div>
+            
+            <div class="summary-card industry-comparison">
+                <h3>Industry Comparison</h3>
+                <div class="comparison-chart-container">
+                    <canvas id="industry-comparison-chart"></canvas>
+                </div>
+                <div class="comparison-legend">
+                    <div class="legend-item">
+                        <span class="legend-color your-company"></span>
+                        <span>Your Company</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color industry-avg"></span>
+                        <span>Industry Average</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color industry-best"></span>
+                        <span>Industry Leaders</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="detailed-results">
+            <div class="results-card dimension-scores">
+                <h3>Dimension Scores</h3>
+                <div class="dimensions-chart-container">
+                    <canvas id="dimensions-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="results-card capability-radar">
+                <h3>Capability Radar</h3>
+                <div class="radar-chart-container">
+                    <canvas id="radar-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="results-card progress-chart">
+                <h3>Overall Progress</h3>
+                <div class="progress-chart-container">
+                    <canvas id="progress-chart"></canvas>
+                </div>
+                <div class="progress-legend">
+                    <div class="legend-item">
+                        <span class="legend-color optimized"></span>
+                        <span>Optimized (Level 5)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color advanced"></span>
+                        <span>Advanced (Level 4)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color defined"></span>
+                        <span>Defined (Level 3)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color developing"></span>
+                        <span>Developing (Level 2)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color initial"></span>
+                        <span>Initial (Level 1)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color non-existent"></span>
+                        <span>Non-existent (Level 0)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="recommendations">
+            <h2>AI-Powered Recommendations</h2>
+            <div class="recommendations-container">
+                <div class="recommendation-card priority-high">
+                    <div class="recommendation-header">
+                        <h3>Automation & Robotics Integration</h3>
+                        <span class="priority-badge">High Priority</span>
+                    </div>
+                    <div class="recommendation-content">
+                        <p>Your score: <strong>2.0/5.0</strong> (Developing)</p>
+                        <p>Consider implementing collaborative robots (cobots) in assembly operations to improve efficiency and reduce manual labor costs. Start with a pilot program in one production line to demonstrate ROI before scaling.</p>
+                        <div class="recommendation-actions">
+                            <h4>Recommended Actions:</h4>
+                            <ul>
+                                <li>Conduct automation readiness assessment for key production lines</li>
+                                <li>Implement pilot cobot program in assembly operations</li>
+                                <li>Develop skills training program for staff working alongside automated systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendation-card priority-medium">
+                    <div class="recommendation-header">
+                        <h3>AI & Machine Learning Utilization</h3>
+                        <span class="priority-badge">Medium Priority</span>
+                    </div>
+                    <div class="recommendation-content">
+                        <p>Your score: <strong>3.0/5.0</strong> (Defined)</p>
+                        <p>Your current AI implementation shows promise but lacks integration across departments. Consider expanding your quality inspection ML models to include predictive maintenance capabilities.</p>
+                        <div class="recommendation-actions">
+                            <h4>Recommended Actions:</h4>
+                            <ul>
+                                <li>Integrate existing ML models with production data systems</li>
+                                <li>Develop cross-functional AI strategy with IT and operations</li>
+                                <li>Implement anomaly detection for critical equipment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendation-card priority-low">
+                    <div class="recommendation-header">
+                        <h3>Cloud Computing & ERP Integration</h3>
+                        <span class="priority-badge">Low Priority</span>
+                    </div>
+                    <div class="recommendation-content">
+                        <p>Your score: <strong>4.0/5.0</strong> (Advanced)</p>
+                        <p>Your cloud infrastructure is well-established. Consider optimizing costs and implementing advanced security measures to further enhance your capabilities.</p>
+                        <div class="recommendation-actions">
+                            <h4>Recommended Actions:</h4>
+                            <ul>
+                                <li>Conduct cloud cost optimization assessment</li>
+                                <li>Implement zero-trust security architecture</li>
+                                <li>Explore multi-cloud strategy to reduce vendor lock-in</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-all-recommendations">
+                <button id="view-all-btn">View All Recommendations</button>
+            </div>
+        </section>
+
+        <section class="kpi-section">
+            <h2>Key Performance Indicators</h2>
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="kpi-details">
+                        <h3>Automation Level</h3>
+                        <div class="kpi-value">35%</div>
+                        <div class="kpi-target">Industry Avg: 42%</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="kpi-details">
+                        <h3>IoT Device Integration</h3>
+                        <div class="kpi-value">68%</div>
+                        <div class="kpi-target">Industry Avg: 55%</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="kpi-details">
+                        <h3>AI Implementation</h3>
+                        <div class="kpi-value">45%</div>
+                        <div class="kpi-target">Industry Avg: 38%</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="kpi-details">
+                        <h3>Cybersecurity Maturity</h3>
+                        <div class="kpi-value">3.8/5</div>
+                        <div class="kpi-target">Industry Avg: 3.2/5</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sector-heatmap">
+            <h2>Industry Sector Heatmap</h2>
+            <div class="heatmap-container">
+                <div class="heatmap-filters">
+                    <select id="heatmap-parameter">
+                        <option value="overall">Overall Maturity</option>
+                        <option value="automation">Automation & Robotics</option>
+                        <option value="iot">Industry 4.0 & IoT</option>
+                        <option value="ai">AI & Machine Learning</option>
+                        <option value="data">Big Data & Analytics</option>
+                        <option value="cloud">Cloud & ERP</option>
+                        <option value="security">Cybersecurity</option>
+                        <option value="additive">Additive Manufacturing</option>
+                        <option value="digital">Digital Twin</option>
+                        <option value="materials">Advanced Materials</option>
+                        <option value="maintenance">Predictive Maintenance</option>
+                    </select>
+                </div>
+                <div class="heatmap-visualization">
+                    <canvas id="sector-heatmap"></canvas>
+                </div>
+                <div class="heatmap-legend">
+                    <div class="legend-gradient"></div>
+                    <div class="legend-labels">
+                        <span>Low Maturity</span>
+                        <span>High Maturity</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="report-actions">
+            <button id="download-report" class="action-button">
+                <i class="fas fa-file-pdf"></i> Download Detailed Report
+            </button>
+            <button id="schedule-consultation" class="action-button">
+                <i class="fas fa-calendar-alt"></i> Schedule Consultation
+            </button>
+            <button id="share-results" class="action-button">
+                <i class="fas fa-share-alt"></i> Share Results
+            </button>
+            <button id="retake-assessment" class="action-button">
+                <i class="fas fa-redo"></i> Retake Assessment
+            </button>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="assets/logo.svg" alt="TechMaturity Logo" class="logo">
+                <h2>TechMaturity</h2>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#assessment">Assessment</a></li>
+                        <li><a href="index.html#companies">Top Companies</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Industry Reports</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Whitepapers</a></li>
+                        <li><a href="#">Webinars</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul class="social-links">
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 TechMaturity. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/results.js"></script>
+</body>
+</html>
